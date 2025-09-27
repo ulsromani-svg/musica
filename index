@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Asistencia</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    
+    <style>
+        /* TUS ESTILOS CSS ACTUALES (se mantienen igual) */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: transparent;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 50vh;
+        }
+
+        .form-container {
+            background-color: transparent; 
+            padding: 0;
+            border-radius: 0; 
+            box-shadow: none; 
+            width: 100%;
+            max-width: 450px; 
+        }
+        
+        .form-content {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 20px; 
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .form-group input:not([type="radio"]):not([type="range"]) {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+        .range-value {
+            text-align: center;
+            font-size: 1.8em;
+            color: #4CAF50;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        input[type=range] {
+            width: 100%;
+            margin: 10px 0;
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]:focus { outline: none; }
+        input[type=range]::-webkit-slider-runnable-track {
+            height: 8px;
+            cursor: pointer;
+            background: #eee;
+            border-radius: 4px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #007bff;
+            cursor: pointer;
+            margin-top: -6px; 
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.6);
+            transition: background 0.3s;
+        }
+        input[type=range]:hover::-webkit-slider-thumb {
+            background: #0056b3;
+        }
+
+        .initial-buttons-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap; 
+            justify-content: center;
+        }
+
+        .initial-button {
+            flex: 1 1 45%; 
+            background-color: #ffffff;
+            border: 1px solid #ddd; 
+            color: #333;
+            padding: 15px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 55px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .initial-button:hover {
+            border-color: #007bff;
+            background-color: #e0f7ff;
+            transform: none;
+        }
+        
+        .initial-button:active {
+             transform: translateY(1px);
+        }
+
+        .initial-button .material-icons-round {
+            margin-right: 8px;
+            font-size: 20px;
+        }
+
+        .submit-button {
+            width: 100%;
+            background-color: #007bff;
+            color: white;
+            padding: 14px 20px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+        }
+
+        .submit-button:hover {
+            background-color: #0056b3;
+            box-shadow: 0 6px 10px rgba(0, 123, 255, 0.4);
+        }
+        
+        .submit-button:active {
+            transform: translateY(1px); 
+        }
+        
+        .back-button {
+            position: absolute;
+            top: 25px;
+            left: 10px;
+            background: none;
+            border: none;
+            color: #555;
+            cursor: pointer;
+            padding: 5px;
+            transition: color 0.2s;
+            z-index: 10;
+        }
+        .back-button:hover {
+            color: #007bff;
+        }
+
+        .radio-host-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        
+        .radio-host-group input[type="radio"] {
+            display: none; 
+        }
+        
+        .radio-host-group label {
+            flex: 1 1 48%;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #555;
+            font-weight: 600;
+        }
+        
+        .radio-host-group input[type="radio"]:checked + label {
+            border-color: #007bff;
+            background-color: #e0f7ff;
+            color: #007bff;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .confirmation-message {
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .confirmation-message .material-icons-round {
+            font-size: 60px;
+            color: #4CAF50;
+            margin-bottom: 15px;
+            animation: pulse 1s infinite alternate;
+        }
+        .confirmation-message h3 {
+            color: #333;
+            margin: 0 0 10px;
+        }
+        .confirmation-message p {
+            color: #666;
+            margin: 0;
+        }
+        
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        @media (max-width: 600px) {
+            .form-content { padding: 15px; }
+            .initial-button, .radio-host-group label { flex: 1 1 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        
+        <div id="form-content" class="form-content">
+            
+            <button type="button" id="back-button" class="back-button hidden">
+                <span class="material-icons-round">arrow_back</span>
+            </button>
+
+            <h2 id="form-title">Confirmación de Asistencia</h2>
+
+            <div id="initial-choice">
+                <p style="text-align: center; color: #555;">¿Podrás acompañarnos en nuestro evento?</p>
+                <div class="initial-buttons-group">
+                    <button type="button" class="initial-button" id="btn-yes">
+                        <span class="material-icons-round">check</span> Sí Asistiré al evento
+                    </button>
+                    <button type="button" class="initial-button" id="btn-no">
+                        <span class="material-icons-round">clear</span> No podré asistir
+                    </button>
+                </div>
+            </div>
+            
+            <!-- FORMULARIO SÍ ASISTIRÉ - CON CAMPO HIDDEN -->
+            <form id="form-yes" class="hidden" action="#" method="POST">
+                <!-- CAMPO HIDDEN AGREGADO -->
+                <input type="hidden" name="asistencia" value="si">
+                
+                <h3>¡Gracias por confirmar!</h3>
+                
+                <div class="form-group"><label for="name-yes">Nombre Completo del Invitado Principal</label><input type="text" id="name-yes" name="nombre" placeholder="Nombre y Apellido(s)" required></div>
+                
+                <div class="form-group">
+                    <label for="attendees-range">Número Total de Asistentes (Incluyéndote)</label>
+                    <div class="range-value" id="attendees-value">1</div>
+                    <input type="range" id="attendees-range" name="asistentes" min="1" max="10" value="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Soy invitado de:</label>
+                    <div class="radio-host-group">
+                        <input type="radio" id="host-yes-1" name="anfitrion" value="Miguel_Noria" required><label for="host-yes-1">Miguel Noria</label>
+                        <input type="radio" id="host-yes-2" name="anfitrion" value="Carmen_B" required><label for="host-yes-2">Carmen B</label>
+                    </div>
+                </div>
+                
+                <div class="form-group"><label for="whatsapp-yes">Número de WhatsApp (para recibir tu boleto)</label><input type="tel" id="whatsapp-yes" name="whatsapp" placeholder="Ej: 52 55 1234 5678" required></div>
+                
+                <button type="submit" class="submit-button">Enviar Confirmación</button>
+                <p id="status-yes" style="text-align: center; margin-top: 15px;"></p>
+            </form>
+
+            <!-- FORMULARIO NO ASISTIRÉ - CON CAMPO HIDDEN -->
+            <form id="form-no" class="hidden" action="#" method="POST">
+                <!-- CAMPO HIDDEN AGREGADO -->
+                <input type="hidden" name="asistencia" value="no">
+                
+                <h3>¡Lamentamos que no puedas asistir!</h3>
+                
+                <div class="form-group"><label for="name-no">Nombre Completo del Invitado Principal</label><input type="text" id="name-no" name="nombre" placeholder="Nombre Apellido(s)" required></div>
+                
+                <div class="form-group"><label for="family-name-no">Nombre de la Familia (para referencia)</label><input type="text" id="family-name-no" name="familia" placeholder="Ej: Familia López Pérez" required></div>
+                
+                <div class="form-group">
+                    <label>Recibí la invitación de:</label>
+                    <div class="radio-host-group">
+                        <input type="radio" id="host-no-1" name="anfitrion" value="Miguel_Noria" required><label for="host-no-1">Miguel Noria</label>
+                        <input type="radio" id="host-no-2" name="anfitrion" value="Carmen_B" required><label for="host-no-2">Carmen B</label>
+                    </div>
+                </div>
+                
+                <div class="form-group"><label for="whatsapp-no">Número de WhatsApp (opcional, por si hay cambios)</label><input type="tel" id="whatsapp-no" name="whatsapp" placeholder="Ej: 52 55 1234 5678"></div>
+                
+                <button type="submit" class="submit-button">Enviar Disculpa</button>
+                <p id="status-no" style="text-align: center; margin-top: 15px;"></p>
+            </form>
+            
+        </div>
+        
+    </div>
+
+    <script>
+        // ====================================================================
+        // === TU URL DE APPS SCRIPT INTEGRADA ===
+        // ====================================================================
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzZlfDSxqvYkpf2sd9_0zlZX1LdJHga1HRw5PyZSxAidaz8u52SSceAKfqw_HqZm75OEA/exec";
+        // ====================================================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const formContent = document.getElementById('form-content');
+            const initialChoice = document.getElementById('initial-choice');
+            const formYes = document.getElementById('form-yes');
+            const formNo = document.getElementById('form-no');
+            const backButton = document.getElementById('back-button');
+            const rangeInput = document.getElementById('attendees-range');
+            const rangeValueDisplay = document.getElementById('attendees-value');
+            const formTitle = document.getElementById('form-title');
+
+            // Funciones de control de visualización
+            const showInitialChoice = () => {
+                formYes.classList.add('hidden');
+                formNo.classList.add('hidden');
+                backButton.classList.add('hidden');
+                initialChoice.classList.remove('hidden');
+                formTitle.innerText = 'Confirmación de Asistencia';
+            };
+
+            const showForm = (formElement, titleText) => {
+                initialChoice.classList.add('hidden');
+                formYes.classList.add('hidden');
+                formNo.classList.add('hidden');
+                formElement.classList.remove('hidden');
+                backButton.classList.remove('hidden');
+                formTitle.innerText = titleText;
+            };
+
+            const showFinalConfirmation = (isAttending) => {
+                const icon = isAttending ? 'check_circle_outline' : 'sentiment_dissatisfied';
+                const mainText = isAttending ? '¡Asistencia Confirmada! 🎉' : 'Respuesta Registrada';
+                const subText = isAttending 
+                    ? 'Recibirás tu boleto digital por WhatsApp pronto. ¡Gracias!' 
+                    : 'Lamentamos que no puedas asistir. ¡Gracias por avisar!';
+                
+                formContent.innerHTML = `
+                    <div class="confirmation-message">
+                        <span class="material-icons-round" style="color: ${isAttending ? '#4CAF50' : '#ff9800'};">${icon}</span>
+                        <h3>${mainText}</h3>
+                        <p>${subText}</p>
+                    </div>
+                `;
+            };
+
+            // Lógica de asistentes
+            if (rangeInput) {
+                rangeInput.addEventListener('input', () => {
+                    rangeValueDisplay.innerText = rangeInput.value;
+                });
+            }
+
+            // Lógica de visualización
+            document.getElementById('btn-yes').addEventListener('click', () => {
+                showForm(formYes, 'Formulario de Asistencia');
+            });
+
+            document.getElementById('btn-no').addEventListener('click', () => {
+                showForm(formNo, 'Formulario de Disculpa');
+            });
+
+            backButton.addEventListener('click', showInitialChoice);
+            
+            // --- LÓGICA DE ENVÍO MEJORADA ---
+            const handleFormSubmission = async (e, formId) => {
+                e.preventDefault();
+                const form = document.getElementById(formId);
+                const statusMessage = form.querySelector(`p[id^="status"]`);
+                const submitButton = form.querySelector('.submit-button');
+                const isAttending = formId === 'form-yes';
+                
+                // Estado inicial de carga
+                submitButton.disabled = true;
+                statusMessage.style.color = 'blue';
+                statusMessage.innerText = 'Enviando datos...';
+
+                try {
+                    // 1. Preparar datos serializados
+                    const formData = new FormData(form);
+                    const data = Object.fromEntries(formData.entries());
+                    const params = Object.keys(data).map(key => 
+                        `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`
+                    ).join('&');
+
+                    // 2. Petición a Apps Script
+                    const response = await fetch(APPS_SCRIPT_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded' 
+                        },
+                        body: params
+                    });
+                    
+                    const result = await response.text();
+
+                    // 3. Manejo de la respuesta
+                    if (result.trim() === 'SUCCESS') {
+                        showFinalConfirmation(isAttending);
+                    } else {
+                        statusMessage.style.color = 'red';
+                        statusMessage.innerText = `Error: ${result}`;
+                        submitButton.disabled = false;
+                    }
+
+                } catch (error) {
+                    statusMessage.style.color = 'red';
+                    statusMessage.innerText = `Error de conexión: ${error.message}`;
+                    submitButton.disabled = false;
+                }
+            };
+
+            formYes.addEventListener('submit', (e) => handleFormSubmission(e, 'form-yes'));
+            formNo.addEventListener('submit', (e) => handleFormSubmission(e, 'form-no'));
+
+        });
+    </script>
+</body>
+</html>
